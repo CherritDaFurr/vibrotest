@@ -51,7 +51,7 @@ class MainActivity : Activity() {
         val names = listOf("CLICK", "TICK", "LOW_TICK", "THUD")
         val ok = vib.arePrimitivesSupported(*ids)
         names.forEachIndexed { i, n -> sb.append("Примитив $n: ${ok[i]}\n") }
-        val freq = if (Build.VERSION.SDK_INT >= 34) vib.hasFrequencyControl() else false
+        val freq = try { Vibrator::class.java.getMethod("hasFrequencyControl").invoke(vib) as Boolean } catch (e: Exception) { false }
         sb.append("Управление частотой: $freq\n")
         info.text = sb.toString()
     }
